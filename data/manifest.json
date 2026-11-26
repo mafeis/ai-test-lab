@@ -1,5 +1,10 @@
 {
   "tests": [
+    "data/image-tests/qwen21-h3-text-render.json",
+    "data/image-tests/qwen21-h3-res-sweep.json",
+    "data/image-tests/qwen21-h3-instruction-edit.json",
+    "data/image-tests/qwen21-h3-capability.json",
+    "data/image-tests/qwen21-h3-showcase.json",
     "data/tests/blender-dance.json",
     "data/tests/h3-i2v.json",
     "data/tests/h3-t2v.json",

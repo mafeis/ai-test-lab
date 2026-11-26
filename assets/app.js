@@ -156,7 +156,10 @@ function firstThumb(t) {
   if (m.type === "image") return m.src;
   if (m.type === "gallery") {
     const withPoster = m.items.find(it => it.poster);
-    return (withPoster || m.items[0] || {}).poster || "";
+    if (withPoster) return withPoster.poster;
+    // 图片集没有 poster 字段：退回到第一张图本身
+    const firstImg = m.items.find(it => (it.type || "video") === "image" && it.src);
+    return firstImg ? firstImg.src : "";
   }
   return "";
 }
