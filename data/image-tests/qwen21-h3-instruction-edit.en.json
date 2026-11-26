@@ -1,0 +1,43 @@
+{
+  "id": "qwen21-h3-instruction-edit",
+  "category": "Instruction Edit",
+  "title": "One sentence to change a photo: Qwen-Image 2.1 vs p-h3-image on three instructions (dress colour / beret / background)",
+  "summary": "Same source and same instruction, three runs each: background swap is a clear h3 win (a neon night street, subject intact) and both manage the beret, while the dress recolour is more accurate in Qwen — whose trap is that nothing changes below denoise 0.9.",
+  "date": "2026-11-26",
+  "tags": [
+    ["Same source, three instructions", "green"],
+    ["h3 swaps the background", "green"],
+    ["Qwen needs denoise ≥0.9", "amber"]
+  ],
+  "media": {
+    "type": "gallery",
+    "columns": "four",
+    "items": [
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/instruction-edit/source.png", "label": "<b>Source</b> 672x896 — the single input for every comparison: white-navy sailor dress, teal twin-tails, violet-cyan stage" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/instruction-edit/qwen_red.png", "label": "<b>Qwen dress recolour</b> denoise 1.0 · 14.3s — dress to deep red velvet with the bow and trim following, face and background locked (0.9 only half-changes it, below 0.85 nothing moves)" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/instruction-edit/h3_red.png", "label": "<b>h3 dress recolour</b> · 8.2s — red, but a shorter cut, the navy trim gone and the shoes turned into platforms: the colour came with a redesign" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/instruction-edit/qwen_hat.png", "label": "<b>Qwen beret</b> denoise 1.0 — a beret appears, but the silver brooch shrinks to a small badge and the hat sits across the twin-tails" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/instruction-edit/h3_hat.png", "label": "<b>h3 beret</b> · 8.2s ★ — black beret with a clear silver disc, worn at a natural angle, but the whole rendering shifts to a studio look" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/instruction-edit/qwen_bg.png", "label": "<b>Qwen background swap</b> denoise 1.0 — essentially a failure: she stays on the same stage, only the light lifts; the neon street never arrives" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/instruction-edit/h3_bg.png", "label": "<b>h3 background swap</b> — a success: rainy neon shopping street with a blurred crowd, pose and outfit preserved (the signage is gibberish)" }
+    ]
+  },
+  "stats": [
+    ["What was run", "One fixed 672x896 source and three instructions (recolour the dress / add a beret / swap the background), three images per model, six in all; every instruction says the rest must stay the same"],
+    ["Dress recolour", "Cleanest in Qwen (whole dress, background locked) | h3 changes the colour but the cut drifts (shorter skirt, trim gone, platform shoes)"],
+    ["Beret", "Both do it | h3's hat and brooch look like objects; Qwen's is small and crooked with the brooch reduced to a badge"],
+    ["Background swap", "Clear h3 win | Qwen barely touches it, only brightening the existing stage"],
+    ["Qwen's hidden threshold", "Qwen edits run VAEEncode of the source + KSampler: at denoise 0.85 the dress only tints, 0.9 half-changes, 1.0 changes it cleanly — all three instructions ended on 1.0"],
+    ["Why h3 needs the literal 'Edit <Picture 1>'", "Its edit path only wraps a short request in the 'Edit <Picture 1>. {request}' template and must pass the prompt upsampler to become an edit brief; sending the raw sentence with the upsampler off repaints the whole image and swaps the person"]
+  ],
+  "findings": [
+    "Dispatch by instruction type: background swaps to h3, colour and silhouette-preserving edits to Qwen",
+    "Remember Qwen's denoise floor: below 0.9 it is a no-op, so use 1.0 and hold the source through TextEncodeQwenImageEditPlus's image1 channel",
+    "h3 always repaints detail: the colour lands but the cut and accessories move, so it cannot hold a garment",
+    "h3 writes gibberish into neon signs: proofread text after background edits, or pick a text-free background"
+  ],
+  "links": [
+    ["📄 Experiment notes", "https://github.com/mafeis/ai-test-lab/blob/main/experiments/qwen21-vs-h3-image/README.en.md"],
+    ["🧩 Rerun scripts", "https://github.com/mafeis/ai-test-lab/tree/main/code"]
+  ]
+}

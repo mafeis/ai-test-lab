@@ -1,0 +1,122 @@
+{
+  "id": "qwen21-h3-showcase",
+  "category": "Showcase",
+  "title": "Pieces made by following the recipes: h3 for the base, Qwen for the surgical fix, Qwen for the lettered poster",
+  "summary": "The findings turned into work: two h3 2MP bases (a rainy street, a snowy-temple portrait) surgically edited by Qwen — red umbrella swapped in, earrings added, subject and background intact — plus a Qwen typeset poster (雨夜归人 with correct English subline and credit). Qwen then composites the final into a cover poster with the picture kept and every word correct. Direct one-shot h3 runs are included: when it gets it right first time, skip the second pass.",
+  "date": "2026-11-26",
+  "tags": [
+    [
+      "Recipes in practice",
+      "green"
+    ],
+    [
+      "h3 base + Qwen fix",
+      "green"
+    ],
+    [
+      "Cover poster possible",
+      "green"
+    ],
+    [
+      "All text correct",
+      "green"
+    ],
+    [
+      "One-shot controls",
+      "gray"
+    ]
+  ],
+  "media": {
+    "type": "gallery",
+    "columns": "two",
+    "items": [
+      {
+        "type": "image",
+        "src": "experiments/qwen21-vs-h3-image/showcase/1_street_base_h3.png",
+        "label": "<b>Base 1</b> h3 · 1632x1216 · 6.2s — recipe B: the prompt names each element (neon, wet asphalt, steam, clear umbrella) and h3 delivers every one"
+      },
+      {
+        "type": "image",
+        "src": "experiments/qwen21-vs-h3-image/showcase/1_street_fixed_qwen.png",
+        "label": "<b>Final 1</b> Qwen local edit · denoise 1.0 · 25.6s — recipe C: only the clear umbrella becomes a red oil-paper one; signage, steam, reflections and the walker stay put"
+      },
+      {
+        "type": "image",
+        "src": "experiments/qwen21-vs-h3-image/showcase/2_portrait_base_h3.png",
+        "label": "<b>Base 2</b> h3 · 1216x1632 · 19.4s — recipe B: snowy temple dusk, red scarf, lit face; framing and mood land in one go"
+      },
+      {
+        "type": "image",
+        "src": "experiments/qwen21-vs-h3-image/showcase/2_portrait_fixed_qwen.png",
+        "label": "<b>Final 2</b> Qwen adds silver earrings · 23.5s — only the ears change; face, fringe, scarf, collar and background match item by item"
+      },
+      {
+        "type": "image",
+        "src": "experiments/qwen21-vs-h3-image/showcase/3_poster_qwen.png",
+        "label": "<b>Poster</b> Qwen text-to-image · 1216x1632 · 9.2s — recipe A: headline 雨夜归人, subline A RAINY NIGHT HOME and the credit 导演 陈默 / 2026 冬 are all correct, with the red umbrella as the only graphic"
+      },
+      {
+        "type": "image",
+        "src": "experiments/qwen21-vs-h3-image/showcase/4_street_qwen.png",
+        "label": "<b>Control, Qwen one-shot</b> 16.5s — real Chinese on the signs and a denser street than h3, though the umbrella fabric is softer"
+      },
+      {
+        "type": "image",
+        "src": "experiments/qwen21-vs-h3-image/showcase/5_street_direct_h3.png",
+        "label": "<b>Control, h3 one-shot</b> 7.6s — asked for a red oil-paper umbrella outright, h3 delivers in one run: when it works first time, one step is enough"
+      },
+      {
+        "type": "image",
+        "src": "experiments/qwen21-vs-h3-image/showcase/6_street_poster_qwen.png",
+        "label": "<b>Final piece</b> Qwen poster composite · 1216x1632 · 25.6s — the final becomes a cover: headline 雨夜归人, English subline and credit all correct, umbrella and street fully kept"
+      }
+    ]
+  },
+  "stats": [
+    [
+      "What was run",
+      "The full best-pipeline flow: h3 2MP base → Qwen surgical edit → a purely typographic poster. All at 2MP, fixed seed, plus one-shot controls from both models on the same brief"
+    ],
+    [
+      "Why two passes",
+      "h3 gets composition and mood right in one go, but repaints the whole figure to change a detail, so the picture is fixed first and Qwen changes the one thing"
+    ],
+    [
+      "Does the two-pass hold",
+      "Yes: the umbrella edit only touched the umbrella, keeping the fake signage, the steam direction and the wet reflections; the earrings changed only the ears"
+    ],
+    [
+      "What the controls show",
+      "Asked for the umbrella directly, h3 gets it right in one run — skip the second pass when that works; the two-pass pays off when you do not want to reroll the whole picture"
+    ],
+    [
+      "Text",
+      "All three poster strings are correct. Qwen still adds decorative characters, so proofread; h3 signage is always gibberish"
+    ],
+    [
+      "Can it make a poster",
+      "Yes: lay the type directly on the final without moving picture or figure. Lettering is Qwen's job; h3 only supplies text-free picture"
+    ]
+  ],
+  "findings": [
+    "Workable pipeline: h3 sets the picture, Qwen finishes the detail. Fix the picture first, never iterate on h3",
+    "Qwen's surgical fidelity holds even at 1.0: signage, reflections and strands — the drift-prone parts — all stayed",
+    "Lettering goes to Qwen in one generation and gets proofread character by character; h3 signage is texture only",
+    "Everything finishes at 2MP: faces collapse below 1MP, and 4MP only pays for print",
+    "The whole pipeline can stay inside Qwen: local edit → typesetting, both at 1.0, with the picture never leaving its hands"
+  ],
+  "links": [
+    [
+      "📄 Recipes",
+      "https://github.com/mafeis/ai-test-lab/blob/main/docs/best-pipeline.md"
+    ],
+    [
+      "🧠 Model understanding",
+      "https://github.com/mafeis/ai-test-lab/blob/main/docs/model-understanding.md"
+    ],
+    [
+      "📝 Probe log",
+      "https://github.com/mafeis/ai-test-lab/blob/main/docs/probe-log.md"
+    ]
+  ]
+}

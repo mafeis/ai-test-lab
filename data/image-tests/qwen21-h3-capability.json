@@ -1,0 +1,46 @@
+{
+  "id": "qwen21-h3-capability",
+  "category": "能力对标",
+  "title": "能力全景对打：文生图·图生图·局部编辑·改字，Qwen-Image 2.1 与 p-h3-image 各做五题",
+  "summary": "五个能代表模型本事的任务同题同参各跑一次：qwen 赢在「只改一处、别处不动」（加围巾）与纯文字排版，h3 赢在长提示词场景还原、整图水彩化与母版改字；两家各有一条明显失败项",
+  "date": "2026-11-26",
+  "tags": [
+    ["五题能力对标", "green"],
+    ["两家的强项互补", "amber"],
+    ["各有失败项", "gray"]
+  ],
+  "media": {
+    "type": "gallery",
+    "columns": "two",
+    "items": [
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c1_text_qwen.png", "label": "<b>① 文生图 · 纸条写字｜Qwen</b> 832×1216 · 1.0s — 指定的「山高水长」写对了，但自行加了「今日晴明／宜远行」等好几行没用到的字" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c1_text_h3.png", "label": "<b>① 文生图 · 纸条写字｜h3</b> 4.1s — 纸上只有「山高水长」四个字，排版干净、字口清楚；这一题它反而更守规矩" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c2_scene_qwen.png", "label": "<b>② 文生图 · 长提示词｜Qwen</b> 6.1s — 书架、吊灯、梯子都在，但挤成一面密不透风的墙，窗与光柱没交代" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c2_scene_h3.png", "label": "<b>② 文生图 · 长提示词｜h3 ★</b> 6.1s — 提示词里的窗、光柱、地上的书堆、梯子逐个落实，空间层次清楚，这一题完胜" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c3_i2i_qwen.png", "label": "<b>③ 图生图 · 整图水彩化｜Qwen</b> denoise 1.0 · 7.2s — 保留了姿势与全身构图，只把色调压成水彩，笔触感基本没有：更像加了滤镜" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c3_i2i_h3.png", "label": "<b>③ 图生图 · 整图水彩化｜h3 ★</b> — 真正的水彩画：纸纹、晕色、留白边缘齐备，风格化能力明显更强" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c4_scarf_qwen.png", "label": "<b>④ 局部编辑 · 加围巾｜Qwen ★</b> denoise 1.0 · — 围巾加上了，脸、发型、裙摆、背景几乎一模一样：保人物是它的强项" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c4_scarf_h3.png", "label": "<b>④ 局部编辑 · 加围巾｜h3</b> — 围巾更厚重真实，但脸重画了、头发变长、裙长也变：改一处会带走全身" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c5_textedit_qwen.png", "label": "<b>⑤ 改字 · 换海报标题｜Qwen</b> denoise 0.55–1.0 都没变化 — 标题仍是「未来之星」，画面完美保留，字却没改" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c5_textedit_h3.png", "label": "<b>⑤ 改字 · 换海报标题｜h3 ★</b> — 标题换成「星海之夜」，副标题也保留；代价是人物被换成了另一个银发姑娘，底部小字糊成乱码" }
+    ]
+  },
+  "stats": [
+    ["做了什么", "五个代表模型本事的方向各出一题：① 空白纸条上写指定四字 ② 长提示词搭一个多元素室内场景 ③ 把同一张照片整张重绘成水彩 ④ 只在脖子上加一条围巾 ⑤ 把海报大标题换字。两家同题、同 seed、同尺寸各跑一次"],
+    ["Qwen 赢的", "④ 局部编辑：围巾加上、人物原样，是五题里唯一「改一处别处全不动」的干净结果｜① 写字：指定的字写对了（但多写了没要求的行）"],
+    ["h3 赢的", "② 长场景：窗/光柱/书堆都落实｜③ 风格化：真水彩｜⑤ 改字：标题按指令换掉"],
+    ["Qwen 失败项", "⑤ 改字：换标题在 denoise 0.55 / 0.75 / 1.0 三档下都不生效，原图信息锁得太死｜③ 风格化偏弱，像滤镜"],
+    ["h3 失败项", "④ 探针最明显：它改一处会重绘整个人（脸、发长、裙长全变），保人物能力差；⑤ 改字时把人物也换掉了，底部小字变乱码"],
+    ["耗时", "Qwen 1.0–42.4s（随任务与重试跨度大）｜h3 4.1–8.5s 稳定更快，但每次都要整图重算"]
+  ],
+  "findings": [
+    "按「要不要保住原图」选模型：保人物、只改一处 → Qwen；允许整体重画、要画质与风格 → h3",
+    "纯文字排版两家都能写对字，但 Qwen 会自作主张加字、h3 更克制：版面控字选 h3，需要它写长串内容再看校对成本",
+    "Qwen 的改字是目前最明显的短板：三档 denoise 都改不动标题，改文案目前得交给 h3 或后期重排",
+    "两条流水线拼起来最稳：h3 负责出画面与风格，Qwen 负责在既有画面上做定点修改"
+  ],
+  "links": [
+    ["📄 实验说明", "https://github.com/mafeis/ai-test-lab/blob/main/experiments/qwen21-vs-h3-image/README.md"],
+    ["← 文字渲染详解", "https://mafeis.github.io/ai-test-lab/gallery.html#qwen21-h3-text-render"]
+  ]
+}

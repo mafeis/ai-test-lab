@@ -22,6 +22,7 @@
 | 12 | **seedvr2_upscale** · 放大倍数红线标定 | SeedVR2 7B | ✅ 完成 | [播放页](https://mafeis.github.io/ai-test-lab/#seedvr2-upscale) |
 | 13 | **seedvr2_recut_3x** · 定稿流程全片交付 | SeedVR2 7B | ✅ 完成 | [播放页](https://mafeis.github.io/ai-test-lab/#seedvr2-recut-3x) |
 | 14 | **dunhuang_t2i_upscale** · 敦煌神女生图与高清修复 | Flux2 + Z-Image + SeedVR2 7B | ✅ 完成 | [图片页](https://mafeis.github.io/ai-test-lab/gallery.html#dunhuang-t2i-upscale) |
+| 15 | **qwen21_vs_h3_image** · 两家生图模型全景对标＋配方＋成品 | Qwen-Image 2.1 + p-h3-image | ✅ 完成 | [成品页](https://mafeis.github.io/ai-test-lab/gallery.html#qwen21-h3-showcase) · [理解/踩坑/配方](https://github.com/mafeis/ai-test-lab/tree/main/docs) |
 
 > 细节都在播放页卡片里：数据、结论、实验说明、全部资产一键直达。图片类测试在独立图片页 [gallery.html](https://mafeis.github.io/ai-test-lab/gallery.html)。
 

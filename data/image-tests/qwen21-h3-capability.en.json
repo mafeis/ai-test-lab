@@ -1,0 +1,46 @@
+{
+  "id": "qwen21-h3-capability",
+  "category": "Capability",
+  "title": "Head to head on what they are for: text-to-image, image-to-image, local edit and text replacement — five tasks each",
+  "summary": "Five tasks that show what each model can do, same prompt and settings: qwen wins at changing one thing and nothing else (the scarf) and at plain typographic layout; h3 wins at long-prompt scenes, whole-image watercolour and headline replacement — each model also has one clear failure.",
+  "date": "2026-11-26",
+  "tags": [
+    ["Five capability tasks", "green"],
+    ["Complementary strengths", "amber"],
+    ["One failure each", "gray"]
+  ],
+  "media": {
+    "type": "gallery",
+    "columns": "two",
+    "items": [
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c1_text_qwen.png", "label": "<b>1. Text-to-image, writing on a note | Qwen</b> 832x1216 · 1.0s — the requested 山高水长 is correct, but it invents several extra lines nobody asked for" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c1_text_h3.png", "label": "<b>1. Text-to-image, writing on a note | h3</b> 4.1s — only the four characters asked for, clean layout; h3 is the more disciplined one here" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c2_scene_qwen.png", "label": "<b>2. Text-to-image, long prompt | Qwen</b> 6.1s — shelves, lamps and ladder are all there, but packed into one dense wall; no window, no light shafts" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c2_scene_h3.png", "label": "<b>2. Text-to-image, long prompt | h3 ★</b> 6.1s — window, light shafts, book stacks on the floor and ladder each land, with real depth; a clear win" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c3_i2i_qwen.png", "label": "<b>3. Image-to-image, repaint as watercolour | Qwen</b> denoise 1.0 · 7.2s — pose and framing kept, colour pushed toward watercolour, but no brushwork: reads as a filter" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c3_i2i_h3.png", "label": "<b>3. Image-to-image, repaint as watercolour | h3 ★</b> — an actual watercolour: paper tooth, bleeding pigment, unpainted edges; far stronger stylisation" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c4_scarf_qwen.png", "label": "<b>4. Local edit, add a scarf | Qwen ★</b> denoise 1.0 — scarf on, face, hair, skirt and background essentially identical: keeping the person is its strength" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c4_scarf_h3.png", "label": "<b>4. Local edit, add a scarf | h3</b> — heavier, more convincing scarf, but the face is redrawn, hair lengthened and skirt reshaped: one edit drags the whole figure" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c5_textedit_qwen.png", "label": "<b>5. Text edit, replace the headline | Qwen</b> unchanged at denoise 0.55–1.0 — headline stays 未来之星, picture perfectly kept, the words never change" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/capability/c5_textedit_h3.png", "label": "<b>5. Text edit, replace the headline | h3 ★</b> — headline becomes 星海之夜 and the subline survives; the price is a different silver-haired model and garbled small print" }
+    ]
+  },
+  "stats": [
+    ["What was run", "One task per capability: (1) write four given characters on a blank note, (2) build a multi-element interior from a long prompt, (3) repaint one photo entirely as watercolour, (4) add nothing but a scarf at the neck, (5) swap the poster headline. Both models, same prompt, seed and size, one run each"],
+    ["Where Qwen won", "Local edit (4): the only clean 'change one thing, everything else stays' result of the five | Writing (1): the requested characters are right, though it added unasked lines"],
+    ["Where h3 won", "Long scene (2): window, light and stacks all land | Stylisation (3): genuine watercolour | Text edit (5): headline replaced on instruction"],
+    ["Qwen's failure", "Text edit (5): the headline will not change at denoise 0.55, 0.75 or 1.0 — it holds the source too tightly | Stylisation (3) stays filter-like"],
+    ["h3's failure", "Clearly in (4): it repaints the whole person (face, hair length, skirt length) to make one edit, so it cannot hold a subject | In (5) it also swapped the person and turned the small print to gibberish"],
+    ["Timing", "Qwen 1.0–42.4s across tasks and retries | h3 a steady 4.1–8.5s, but it recomputes the whole image every time"]
+  ],
+  "findings": [
+    "Choose by whether the source must survive: keep the subject and change one thing → Qwen; whole repaint for quality and style → h3",
+    "Both write requested characters correctly, but Qwen adds words and h3 stays disciplined: for layout control use h3, and budget a proofread for long strings",
+    "Text replacement is Qwen's clearest weakness right now: no denoise setting moves the headline, so copy changes go to h3 or to manual layout",
+    "Chain them: h3 for the picture and the style, Qwen for surgical edits on an existing picture"
+  ],
+  "links": [
+    ["📄 Experiment notes", "https://github.com/mafeis/ai-test-lab/blob/main/experiments/qwen21-vs-h3-image/README.en.md"],
+    ["← Text rendering in detail", "https://mafeis.github.io/ai-test-lab/gallery.html#qwen21-h3-text-render"]
+  ]
+}

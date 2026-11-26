@@ -127,6 +127,16 @@ function renderViewer() {
   const m = t.media || {};
   let html = "";
 
+  if (m.type === "gallery") {
+    html += `<div class="cmp-card"><div class="grid gal-${esc(m.columns || "three")}">${
+      (m.items || []).map(i => `
+        <figure>
+          <img src="${esc(i.src)}" alt="${esc(i.label || "")}" loading="lazy">
+          <figcaption>${i.label || ""}</figcaption>
+        </figure>`).join("")
+    }</div></div>`;
+  }
+
   if (m.type === "compare-gallery") {
     html += (m.items || []).map(renderCompareCard).join("");
     if (m.singles?.length) {

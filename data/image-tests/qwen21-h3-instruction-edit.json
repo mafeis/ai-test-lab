@@ -1,0 +1,43 @@
+{
+  "id": "qwen21-h3-instruction-edit",
+  "category": "指令编辑",
+  "title": "给一句话就改图：Qwen-Image 2.1 与 p-h3-image 三条指令对比（改裙色／加帽子／换背景）",
+  "summary": "同一张源图、同一句指令各跑三次：换背景 h3 完胜（真换成霓虹夜街，人没变），加帽子两家都做到，改裙色则是 Qwen 更准（整条裙子变暗红天鹅绒）——Qwen 的坑是 denoise 低于 0.9 几乎不改动",
+  "date": "2026-11-26",
+  "tags": [
+    ["同源图同指令三条", "green"],
+    ["h3 换背景成功", "green"],
+    ["Qwen denoise≥0.9", "amber"]
+  ],
+  "media": {
+    "type": "gallery",
+    "columns": "four",
+    "items": [
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/instruction-edit/source.png", "label": "<b>源图</b> 672×896 — 三家对比的同一张输入：白藏青水手裙、青绿双马尾、紫蓝舞台" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/instruction-edit/qwen_red.png", "label": "<b>Qwen 改裙色</b> denoise 1.0 · 14.3s — 裙子整体变暗红天鹅绒，领结与镶边同步改色，脸与背景锁定（0.9 时裙色只变一半，0.85 以下基本不改）" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/instruction-edit/h3_red.png", "label": "<b>h3 改裙色</b> · 8.2s — 裙子改红了但换成更短的版型，藏青镶边消失、鞋子变松糕鞋：改了颜色也顺带改了款式" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/instruction-edit/qwen_hat.png", "label": "<b>Qwen 加帽子</b> denoise 1.0 · — 贝雷帽戴上了，但银胸针只做成一个小徽标，帽子角度压在双马尾前方" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/instruction-edit/h3_hat.png", "label": "<b>h3 加帽子</b> · 8.2s ★ — 黑贝雷帽＋明显的银色圆形胸针，佩戴角度自然，但整个人的画风被拉成另一种（更偏棚拍）" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/instruction-edit/qwen_bg.png", "label": "<b>Qwen 换背景</b> denoise 1.0 · — 基本失败：人还站在原舞台，只是背景调亮了一点，霓虹街景没出现" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/instruction-edit/h3_bg.png", "label": "<b>h3 换背景</b> · — 成功：换成雨夜霓虹商业街、路人虚化，人物姿势与服装完整保留（霓虹招牌上的字是乱码）" }
+    ]
+  },
+  "stats": [
+    ["做了什么", "固定一张 672×896 源图与三条指令（只改裙色／只加帽子／只换背景），两家各跑三张共 6 张，指令里都写明「其余保持不变」"],
+    ["改裙色", "Qwen 改得最干净（整裙变色、背景锁定）｜h3 改了颜色但版型走样（短裙、镶边没了、换成松糕鞋）"],
+    ["加帽子", "两家都做到｜h3 的帽子与胸针更像实物，Qwen 的帽子偏小偏歪、胸针缩成徽标"],
+    ["换背景", "h3 完胜｜Qwen 几乎没动背景，只把原舞台调亮了"],
+    ["Qwen 的隐藏门槛", "Qwen 的编辑用 VAEEncode 源图 + KSampler。denoise 0.85 时裙色只浅浅偏红，0.9 半改，1.0 才改干净——三个指令最终都用 1.0"],
+    ["为什么 h3 要显式写「Edit <Picture 1>」", "h3 的编辑链默认只把短指令套进「Edit <Picture 1>. {指令}」模板，且必须经 prompt 上采样器转写成编辑简报；跳过上采样直接传原句会整张重画、人物都换掉"]
+  ],
+  "findings": [
+    "按指令类型分派：换背景交给 h3，改颜色/保版型的活儿交给 Qwen",
+    "Qwen 编辑的 denoise 门槛要记牢：0.9 以下等于没改，直接用 1.0，靠 TextEncodeQwenImageEditPlus 的 image1 通道锁住原图",
+    "h3 编辑一定会重绘细节：颜色改对了，版型和配件也跟着变，需要严格保款时不适合",
+    "h3 的霓虹招牌会写乱码字：背景类编辑后仍要做文字校对，或换成无字纯色背景"
+  ],
+  "links": [
+    ["📄 实验说明", "https://github.com/mafeis/ai-test-lab/blob/main/experiments/qwen21-vs-h3-image/README.md"],
+    ["🧩 复现脚本", "https://github.com/mafeis/ai-test-lab/tree/main/code"]
+  ]
+}

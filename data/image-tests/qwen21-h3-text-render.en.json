@@ -1,0 +1,42 @@
+{
+  "id": "qwen21-h3-text-render",
+  "category": "Image Generation",
+  "title": "Who can write Chinese inside an image? Qwen-Image 2.1 vs p-h3-image on three text subjects",
+  "summary": "Three subjects that demand exact text (a concert poster, a handwritten note, a stage portrait), two images each: Qwen-Image 2.1 is character-perfect in all three, p-h3-image has an error in all three (奔驰→拿驼, 带上→带圭, 荧光棒→荧光杯).",
+  "date": "2026-11-26",
+  "tags": [
+    ["Qwen-Image 2.1 turbo", "green"],
+    ["p-h3-image int8", "amber"],
+    ["Zero errors in long Chinese", "green"],
+    ["Two per subject", "gray"]
+  ],
+  "media": {
+    "type": "gallery",
+    "items": [
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/text-render/qwen_poster.png", "label": "<b>Qwen poster ★</b> 832x1216 · 10.2s — headline 未来之星, subline 2026 巡演 上海站 and all three venue lines are correct, including the longest 梅赛德斯奔驰文化中心" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/text-render/h3_poster.png", "label": "<b>h3 poster</b> 1024x1536 · 6.1s — headline and subline right, but the venue becomes 梅赛德斯拿驼文化中心; typesetting and size control are also weaker than Qwen" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/text-render/qwen_poster_2.png", "label": "<b>Qwen poster, repeat</b> 2.1s — new seed, all three text blocks still correct: this is ability, not luck" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/text-render/h3_poster_2.png", "label": "<b>h3 poster, repeat</b> 6.4s — new seed, wrong in the same place: the error reproduces, it is not sampling noise" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/text-render/qwen_note.png", "label": "<b>Qwen handwritten note ★</b> 2.1s — 明天 19:30 见 — 记得带上荧光棒 is all correct, down to the dash and line breaks" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/text-render/h3_note.png", "label": "<b>h3 handwritten note</b> 7.2s — the hand more convincing, the content becomes 记得带圭 and 荧光杯: two errors, pretty shapes, wrong words" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/text-render/qwen_stage.png", "label": "<b>Qwen stage portrait</b> 2.1s — control subject without text: full body, realistic face, feet and hands slightly rough" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/text-render/h3_stage.png", "label": "<b>h3 stage portrait</b> 6.4s — control subject: finer stage light and fabric, but hair breaks off and the hands fuse" }
+    ]
+  },
+  "stats": [
+    ["What was run", "Each subject gets one image per model: a concert poster (headline, subline, three venue lines), a handwritten note (one Chinese sentence with a time and an object) and a text-free stage portrait as control. The poster was rerun once per model on a new seed"],
+    ["Result", "Qwen-Image 2.1: 4 images over three subjects, not one wrong character, both posters correct | p-h3-image: 4 images, all 4 with errors, twice in the same place"],
+    ["Where it breaks", "Every h3 error is an uncommon character that has to be exact: 奔驰→拿驼, 上→圭, 棒→杯. Short familiar headline characters survive; long strings at small sizes do not"],
+    ["Timing", "h3 was actually faster per subject here (poster 6.1s vs Qwen 10.2s; on the note Qwen was faster at 2.1s — cache ordering noise): speed is not the divider, accuracy is"],
+    ["On looks", "h3 is the more pleasing of the two on pure picture subjects: light layering, fabric, handwriting strokes. As soon as letters are needed, h3 needs a selecting eye"]
+  ],
+  "findings": [
+    "If the image carries Chinese, use Qwen-Image 2.1: correct on all subjects and still correct on a new seed, so it can go straight to covers and posters",
+    "h3's errors reproduce rather than reroll: the same word fails on a new seed, so rerunning does not rescue it — only retouching afterwards does",
+    "h3's edge is pure picture: finer light and material in the text-free portrait; give it words only with a proofreading step",
+    "The strengths complement cleanly: h3 for the picture, Qwen for the lettered layout, in one pipeline"
+  ],
+  "links": [
+    ["📄 Experiment notes", "https://github.com/mafeis/ai-test-lab/blob/main/experiments/qwen21-vs-h3-image/README.en.md"]
+  ]
+}

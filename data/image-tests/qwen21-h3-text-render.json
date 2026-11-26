@@ -1,0 +1,42 @@
+{
+  "id": "qwen21-h3-text-render",
+  "category": "图像生成",
+  "title": "谁能在图里写对中文？Qwen-Image 2.1 与 p-h3-image 三题材文字渲染实测",
+  "summary": "三种需要精确文字的题材（演唱会海报、手写便条、舞台人像）各出两条：Qwen-Image 2.1 三条全部一字不差，p-h3-image 三条全部出现错字（梅赛德斯奔驰→梅赛德斯拿驼、带上→带圭、荧光棒→荧光杯）",
+  "date": "2026-11-26",
+  "tags": [
+    ["Qwen-Image 2.1 turbo", "green"],
+    ["p-h3-image int8", "amber"],
+    ["中文长句零错字", "green"],
+    ["每题材两条", "gray"]
+  ],
+  "media": {
+    "type": "gallery",
+    "items": [
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/text-render/qwen_poster.png", "label": "<b>Qwen 海报 ★</b> 832×1216 · 10.2s — 标题「未来之星」、副标题「2026 巡演 上海站」、底部三行场馆信息全部正确，包括最长的「梅赛德斯奔驰文化中心」" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/text-render/h3_poster.png", "label": "<b>h3 海报</b> 1024×1536 · 6.1s — 大标题和副标题正确，但底部场馆名写成「梅赛德斯拿驼文化中心」，拼版与字号控制也弱于 qwen" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/text-render/qwen_poster_2.png", "label": "<b>Qwen 海报 · 复现</b> 2.1s — 换 seed 重跑，三处文字依旧全对：说明不是运气，是模型能力" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/text-render/h3_poster_2.png", "label": "<b>h3 海报 · 复现</b> 6.4s — 换 seed 重跑，同一个位置又错：错字是稳定复现的，不是抽样噪声" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/text-render/qwen_note.png", "label": "<b>Qwen 手写便条 ★</b> 2.1s — 「明天 19:30 见 — 记得带上荧光棒」全部正确，连破折号与换行位置都跟着提示词走" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/text-render/h3_note.png", "label": "<b>h3 手写便条</b> 7.2s — 字迹更像真人手写，但内容写成「记得带圭」与「荧光杯」：两处错字，字形漂亮、字义错" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/text-render/qwen_stage.png", "label": "<b>Qwen 舞台人像</b> 2.1s — 无文字的对照题：全身构图，面部偏写实，脚下与手的细节略糙" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/text-render/h3_stage.png", "label": "<b>h3 舞台人像</b> 6.4s — 无文字的对照题：舞台灯光和服装质感更精致，但头发在画面里出现断口、手部有粘连" }
+    ]
+  },
+  "stats": [
+    ["做了什么", "三个题材各让两个模型各出一张：一张演唱会海报（大标题＋副标题＋三行小字场馆信息）、一张手写便条（一句带时间与物品的中文）、一张无文字舞台人像作对照。海报另换 seed 各重跑一次做复现验证"],
+    ["结果", "Qwen-Image 2.1：三题材共 4 张，中文一字不差，两次海报都全对｜p-h3-image：三题材共 4 张，4 张全部有错字，两处错在同一个位置稳定复现"],
+    ["错在哪", "h3 错的全是「不常见但需要精确」的字：奔驰→拿驼、上→圭、棒→杯。大标题这种短而常见的字它没出错，小字号长字符串才崩"],
+    ["耗时", "同题材下 h3 反而更快（海报 6.1s vs Qwen 10.2s；便条 7.2s vs 2.1s 这次 Qwen 更快，属缓存先后波动）：速度不是两家的分水岭，文字准确率才是"],
+    ["美感知觉面", "反过来 h3 在纯画面题材上更讨喜：灯光层次、布料质感、手写笔触都更细。但只要画面里要写字，h3 目前要先人工挑图"]
+  ],
+  "findings": [
+    "要图里带中文，选 Qwen-Image 2.1：三题材全对、换 seed 复现仍全对，可以直接当封面/海报出图",
+    "p-h3-image 的错字稳定复现而不是随机抽卡：同一个词换 seed 也照样错，靠重跑救不回来，只能后期改字",
+    "h3 的优势在纯画面：无文字的舞台人像里它的光和材质更细；写字的活儿交给它要留出校对环节",
+    "两家的强项互补得很干净：h3 出画面、qwen 出带字的版面，拼在同一套流程里比任选一个都强"
+  ],
+  "links": [
+    ["📄 实验说明", "https://github.com/mafeis/ai-test-lab/blob/main/experiments/qwen21-vs-h3-image/README.md"]
+  ]
+}

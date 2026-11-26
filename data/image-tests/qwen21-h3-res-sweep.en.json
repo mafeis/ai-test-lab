@@ -1,0 +1,45 @@
+{
+  "id": "qwen21-h3-res-sweep",
+  "category": "Parameter Sweep",
+  "title": "How big does an image have to be? Qwen-Image 2.1 and p-h3-image from 0.3 to 4 megapixels, five steps",
+  "summary": "Same prompt and seed, only the canvas changes: both get slower with pixel count (Qwen 4.1s→31.6s, h3 7.2s→19.4s), but h3 stops getting slower above 1MP; both turn the quality corner at 1MP, and only from 2MP does facial detail really land.",
+  "date": "2026-11-26",
+  "tags": [
+    ["Five steps 0.3→4MP", "green"],
+    ["Corner at 1MP", "amber"],
+    ["4MP never breaks", "gray"]
+  ],
+  "media": {
+    "type": "gallery",
+    "columns": "four",
+    "items": [
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/qwen_mp0.3_00001_.png", "label": "<b>Qwen 0.3MP</b> 480x640 · 4.1s — composition holds, the face is a smear; only for blocking out" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/qwen_mp0.6_00001_.png", "label": "<b>Qwen 0.6MP</b> 672x896 · 5.1s — lace and pleats start to form, the face stays flat" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/qwen_mp1.0_00001_.png", "label": "<b>Qwen 1.0MP</b> 864x1152 · 16.8s ★corner — features resolve and skin gains texture; usable for real work from here" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/qwen_mp2.0_00001_.png", "label": "<b>Qwen 2.0MP</b> 1216x1632 · 17.5s — only 0.7s more than 1MP: face, collar and laces all land; the best-value step" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/qwen_mp4.0_00001_.png", "label": "<b>Qwen 4.0MP</b> 1728x2304 · 31.6s — print size, more detail but nearly double the time; use on demand" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/h3_mp0.3_00001_.png", "label": "<b>h3 0.3MP</b> 480x640 · 7.2s — half-length framing with light layers already there, face equally smeared" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/h3_mp0.6_00001_.png", "label": "<b>h3 0.6MP</b> 672x896 · 37.7s — hair and bow gain texture, but this step hit a queue outlier; do not use its time as a baseline" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/h3_mp1.0_00001_.png", "label": "<b>h3 1.0MP</b> 864x1152 · 18.4s ★corner — strands, cuff stripes and light spots all sharp; a visible step up" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/h3_mp2.0_00001_.png", "label": "<b>h3 2.0MP</b> 1216x1632 · 19.9s — 1.5s more than 1MP: full figure in frame, hem and shoes complete; h3's best step" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/h3_mp4.0_00001_.png", "label": "<b>h3 4.0MP</b> 1728x2304 · 19.4s — actually a touch faster than 2MP: h3's time plateaus at 4MP, so it is purely a canvas question" }
+    ]
+  },
+  "stats": [
+    ["What was run", "Same prompt, seed (91720260) and sampling, only the canvas changes from 480x640 (0.3MP) up through 1/2/4MP to 1728x2304; five steps per model, 10 images. Qwen ran 8 turbo steps, h3 the official 8-step sigma table"],
+    ["How time moves", "Qwen: 4.1→5.1→16.8→17.5→31.6s, rising with pixels | h3: 7.2→(37.7 outlier)→18.4→19.9→19.4s, flat above 1MP"],
+    ["File size", "Nearly identical between models at the same step (0.3MP 429 vs 409KB, 4MP 4933 vs 4800KB): image information follows canvas, not model"],
+    ["Where the corner is", "Both become usable for real work at 1MP and peak at 2MP: faces collapse below 1MP, while from 2MP the face and accessories land for barely more time"],
+    ["Is 4MP worth it", "Qwen charges 80% more time, h3 almost nothing. Neither breaks, but without print needs, stay at 2MP"]
+  ],
+  "findings": [
+    "Set output at 2MP: the largest quality gain with almost no time cost over 1MP — exactly the sweet spot",
+    "h3's time plateaus above 1MP (18–20s), so it is far cheaper for big images than Qwen's 31.6s at 4MP",
+    "Do not deliver under 1MP: both faces are still smeared at 0.6MP, which is blocking-out speed only",
+    "Framing differs: Qwen pulls back to full body from 1MP with a small subject; h3 stays on half-length close-ups — portraits to h3, scenes and layouts to Qwen"
+  ],
+  "links": [
+    ["📄 Experiment notes", "https://github.com/mafeis/ai-test-lab/blob/main/experiments/qwen21-vs-h3-image/README.en.md"],
+    ["← Related: text rendering", "https://mafeis.github.io/ai-test-lab/gallery.html#qwen21-h3-text-render"]
+  ]
+}

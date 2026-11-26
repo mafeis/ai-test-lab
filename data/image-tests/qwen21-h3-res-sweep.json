@@ -1,0 +1,45 @@
+{
+  "id": "qwen21-h3-res-sweep",
+  "category": "参数扫描",
+  "title": "图片要多大才够？Qwen-Image 2.1 与 p-h3-image 从 0.3 到 4 百万像素五档对照",
+  "summary": "同提示词同 seed 只改画幅：两家的耗时都随像素上涨（Qwen 4.1s→31.6s，h3 7.2s→19.4s），但 h3 在 1MP 以上反而几乎不再变慢；画质拐点都落在 1MP，2MP 起面部细节才真正到位",
+  "date": "2026-11-26",
+  "tags": [
+    ["五档 0.3→4 MP", "green"],
+    ["拐点 1MP", "amber"],
+    ["4MP 都能出图不崩", "gray"]
+  ],
+  "media": {
+    "type": "gallery",
+    "columns": "four",
+    "items": [
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/qwen_mp0.3_00001_.png", "label": "<b>Qwen 0.3MP</b> 480×640 · 4.1s — 构图成立，脸糊成一团，只看站位可用" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/qwen_mp0.6_00001_.png", "label": "<b>Qwen 0.6MP</b> 672×896 · 5.1s — 蕾丝与裙褶开始成形，脸部仍平" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/qwen_mp1.0_00001_.png", "label": "<b>Qwen 1.0MP</b> 864×1152 · 16.8s ★拐点 — 五官结构清晰，皮肤有细节，从这里起可正式用" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/qwen_mp2.0_00001_.png", "label": "<b>Qwen 2.0MP</b> 1216×1632 · 17.5s — 比 1MP 只多 0.7 秒：面部、项圈、鞋带细节全部到位，性价比最高的一档" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/qwen_mp4.0_00001_.png", "label": "<b>Qwen 4.0MP</b> 1728×2304 · 31.6s — 印刷级画幅，细节继续增加但耗时近乎翻倍，按需使用" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/h3_mp0.3_00001_.png", "label": "<b>h3 0.3MP</b> 480×640 · 7.2s — 半身构图，灯光层次已在，脸同样糊" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/h3_mp0.6_00001_.png", "label": "<b>h3 0.6MP</b> 672×896 · 37.7s — 头发与领结纹理出现，但这一档撞上排队异常值，耗时不可当基准" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/h3_mp1.0_00001_.png", "label": "<b>h3 1.0MP</b> 864×1152 · 18.4s ★拐点 — 发丝、袖口条纹、光斑全部锐利，观感明显上一个台阶" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/h3_mp2.0_00001_.png", "label": "<b>h3 2.0MP</b> 1216×1632 · 19.9s — 只比 1MP 多 1.5 秒：全身入画、裙摆与鞋部细节完整，h3 的最优档" },
+      { "type": "image", "src": "experiments/qwen21-vs-h3-image/res-sweep/h3_mp4.0_00001_.png", "label": "<b>h3 4.0MP</b> 1728×2304 · 19.4s — 比 2MP 还快一点：4MP 下 h3 耗时反而封顶，只看要不要这么大画幅" }
+    ]
+  },
+  "stats": [
+    ["做了什么", "同一提示词、同一 seed（91720260）、同一采样配置，仅把画幅从 480×640（0.3MP）按 0.3/1/2/4MP 提到 1728×2304；两家各 5 档共 10 张。qwen 用 turbo 8 步，h3 用官方 8 步 sigma 表"],
+    ["耗时怎么走", "Qwen：4.1→5.1→16.8→17.5→31.6s，随像素持续上涨｜h3：7.2→（37.7 异常）→18.4→19.9→19.4s，1MP 以后基本走平"],
+    ["文件多大", "同档位两家文件大小几乎一致（0.3MP 429 vs 409KB、4MP 4933 vs 4800KB）：画面信息量由画幅决定，两家没有差别"],
+    ["画质拐点在哪", "两家都在 1MP 起步入可正式使用的区域，2MP 是各自最优档：1MP 以下脸部塌陷，2MP 起面部与配饰细节到位且耗时只微增"],
+    ["4MP 值得吗", "Qwen 要多付 80% 时间，h3 几乎不额外收费。两家 4MP 都不崩图，但没有印刷需求就用 2MP"]
+  ],
+  "findings": [
+    "出图尺寸按 2MP 定：两家在这一档的画质提升最明显而耗时只比 1MP 多一点点，正好是甜点位置",
+    "h3 在 1MP 以上耗时封顶（18–20s）：要出大图它比 Qwen 省得多，Qwen 4MP 要 31.6s",
+    "1MP 以下别用来交稿：两家的脸在 0.6MP 都还是糊的，只适合快速试构图",
+    "两家构图习惯不同：qwen 1MP 起就全身入画、人小景大；h3 一直维持半身特写，人像优先选 h3、场景与版面优先选 qwen"
+  ],
+  "links": [
+    ["📄 实验说明", "https://github.com/mafeis/ai-test-lab/blob/main/experiments/qwen21-vs-h3-image/README.md"],
+    ["← 相关：文字渲染对比", "https://mafeis.github.io/ai-test-lab/gallery.html#qwen21-h3-text-render"]
+  ]
+}

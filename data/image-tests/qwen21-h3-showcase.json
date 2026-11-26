@@ -1,0 +1,122 @@
+{
+  "id": "qwen21-h3-showcase",
+  "category": "成品作品",
+  "title": "按配方做出来的成品：h3 出底、Qwen 定点修、Qwen 排字海报",
+  "summary": "把测试结论落成作品：两张 h3 2MP 底图（雨夜街/雪寺人像）→ Qwen 定点改伞与加耳环，人物背景全保；再加一张 Qwen 纯字海报（雨夜归人，标题/英文/署名全对）。最后用 Qwen 把定稿合成封面海报（画面保留、标题与署名全对）。附 h3 一次性直出对照：能一次写准就直接出，两段式的价值在于先定稿再改",
+  "date": "2026-11-26",
+  "tags": [
+    [
+      "配方落地成品",
+      "green"
+    ],
+    [
+      "h3 出底 + Qwen 定点修",
+      "green"
+    ],
+    [
+      "可合成封面海报",
+      "green"
+    ],
+    [
+      "文字全对",
+      "green"
+    ],
+    [
+      "附直出对照",
+      "gray"
+    ]
+  ],
+  "media": {
+    "type": "gallery",
+    "columns": "two",
+    "items": [
+      {
+        "type": "image",
+        "src": "experiments/qwen21-vs-h3-image/showcase/1_street_base_h3.png",
+        "label": "<b>底图 ①</b> h3 · 1632×1216 · 6.2s — 配方 B：长提示词逐个元素给（霓虹、湿沥青、蒸汽、透明伞），它逐个落实"
+      },
+      {
+        "type": "image",
+        "src": "experiments/qwen21-vs-h3-image/showcase/1_street_fixed_qwen.png",
+        "label": "<b>定稿 ①</b> Qwen 定点改 · denoise 1.0 · 25.6s — 配方 C：只把透明伞换成红油纸伞，招牌文字、蒸汽、地面反光、行人全部原样"
+      },
+      {
+        "type": "image",
+        "src": "experiments/qwen21-vs-h3-image/showcase/2_portrait_base_h3.png",
+        "label": "<b>底图 ②</b> h3 · 1216×1632 · 19.4s — 配方 B：雪寺黄昏、红围巾、面光，构图与氛围一次到位"
+      },
+      {
+        "type": "image",
+        "src": "experiments/qwen21-vs-h3-image/showcase/2_portrait_fixed_qwen.png",
+        "label": "<b>定稿 ②</b> Qwen 定点加银耳环 · 23.5s — 只有耳朵变了：脸、刘海、围巾、衣领、背景逐项一致"
+      },
+      {
+        "type": "image",
+        "src": "experiments/qwen21-vs-h3-image/showcase/3_poster_qwen.png",
+        "label": "<b>海报</b> Qwen 文生图 · 1216×1632 · 9.2s — 配方 A：标题「雨夜归人」、副题 A RAINY NIGHT HOME、署名「导演 陈默 / 2026 冬」全部正确，红伞作为唯一图形"
+      },
+      {
+        "type": "image",
+        "src": "experiments/qwen21-vs-h3-image/showcase/4_street_qwen.png",
+        "label": "<b>同题对照 · Qwen 一次出</b> 16.5s — 招牌上写出了真的中文，夜景密度比 h3 更满，但伞面细节略糊"
+      },
+      {
+        "type": "image",
+        "src": "experiments/qwen21-vs-h3-image/showcase/5_street_direct_h3.png",
+        "label": "<b>同题对照 · h3 一次出</b> 7.6s — 提示词直接写红油纸伞它也一次给对：成立的情况下，一步就够，不必再修"
+      },
+      {
+        "type": "image",
+        "src": "experiments/qwen21-vs-h3-image/showcase/6_street_poster_qwen.png",
+        "label": "<b>成片</b> Qwen 合成海报 · 1216×1632 · 25.6s — 定稿直接转成封面：标题「雨夜归人」、英文副题、署名全对，红伞与整条街完整保留"
+      }
+    ]
+  },
+  "stats": [
+    [
+      "做了什么",
+      "照 best-pipeline 的配方走完整流程：h3 出 2MP 底图 → Qwen 定点修改 → 另出一张纯字海报。全部 2MP、seed 固定；另加同题三家一次出对照"
+    ],
+    [
+      "为什么两段",
+      "h3 的构图和氛围一次就能到位，但改细节它会重画全身；所以先把画面定下来，再用 Qwen 的强保真改那一点"
+    ],
+    [
+      "两段成立吗",
+      "成立：改伞只动了伞，招牌伪字、蒸汽走向、积水反光都保留；加耳环只有耳朵变了，其余逐项一致"
+    ],
+    [
+      "直出对照说明什么",
+      "h3 提示词里直接写「红油纸伞」也能一次写对——能一次写准就别两段，两段式省在「不想重跑整张、只补一处」"
+    ],
+    [
+      "文字表现",
+      "海报三段文字全对。Qwen 仍会自行加装饰字，出图后要核对；h3 的招牌一律是伪字"
+    ],
+    [
+      "能合成海报吗",
+      "能：在定稿上直接排字，画面与人物不动。带字成品由 Qwen 负责，h3 只做无字的画面"
+    ]
+  ],
+  "findings": [
+    "可行管线：h3 定画面 → Qwen 补细节。前提是先把画面定下来，别在 h3 上反复改",
+    "Qwen 定点修的保真度在 1.0 下依然可靠：招牌、反光、发丝这些最容易漂的地方都没动",
+    "带字成品交给 Qwen 一次生成、并逐字校对；h3 的招牌只能当纹理看",
+    "全部按 2MP 收：1MP 以下脸部塌，4MP 只在印刷时值得",
+    "整条产线可以收在 Qwen 一个模型里：定点修 → 排字，两次都 1.0，画面始终不脱手"
+  ],
+  "links": [
+    [
+      "📄 配方文档",
+      "https://github.com/mafeis/ai-test-lab/blob/main/docs/best-pipeline.md"
+    ],
+    [
+      "🧠 模型理解",
+      "https://github.com/mafeis/ai-test-lab/blob/main/docs/model-understanding.md"
+    ],
+    [
+      "📝 踩坑过程",
+      "https://github.com/mafeis/ai-test-lab/blob/main/docs/probe-log.md"
+    ]
+  ]
+}

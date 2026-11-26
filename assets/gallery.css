@@ -207,6 +207,22 @@ body {
 .singles figcaption { font-size: 12.5px; color: var(--dim); margin-top: 6px; }
 .sec-title { font-size: 13px; font-weight: 700; color: var(--dim); margin: 4px 0 10px; letter-spacing: .5px; }
 
+/* ============ 普通图集 ============ */
+.grid { display: grid; gap: 16px; }
+.grid.gal-two { grid-template-columns: 1fr 1fr; }
+.grid.gal-three { grid-template-columns: 1fr 1fr 1fr; }
+.grid.gal-four { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.grid figure { margin: 0; }
+.grid img {
+  width: 100%; display: block; border-radius: 8px; cursor: zoom-in;
+  border: 1px solid var(--line); background: var(--stage);
+}
+.grid figcaption { font-size: 12.5px; color: var(--dim); margin-top: 6px; line-height: 1.6; }
+.grid figcaption b { color: var(--text); }
+@media (max-width: 760px) {
+  .grid.gal-three, .grid.gal-four { grid-template-columns: 1fr 1fr; }
+}
+
 /* ============ 详情面板 ============ */
 .detail {
   background: var(--card); border-radius: var(--radius);
